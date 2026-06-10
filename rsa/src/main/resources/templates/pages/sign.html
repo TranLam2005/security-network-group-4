@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RSA - Ký văn bản</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="main-window">
+
+    <div th:replace="~{fragments/header :: mainHeader('verify')}"></div>
+
+    <form th:action="@{/sign-text}" method="post">
+
+        <div class="sign-title">Ký</div>
+
+        <div class="sign-row">
+            <label>Khóa bí mật D</label>
+            <input class="small-input" type="number" name="d" th:value="${d}" required>
+
+            <label>N</label>
+            <input class="small-input" type="number" name="n" th:value="${n}" required>
+        </div>
+
+        <div class="sign-row textarea-row">
+            <label>Văn bản cần ký</label>
+            <textarea name="plainText" required th:text="${plainText}"></textarea>
+            <span class="required sign-required">(*)</span>
+        </div>
+
+        <div class="sign-row">
+            <label>Hàm băm</label>
+            <input class="long-input" type="text" th:value="${hashValue}" readonly>
+        </div>
+
+        <div class="sign-row">
+            <label>Hash mod N</label>
+            <input class="long-input" type="text" th:value="${hashNumber}" readonly>
+        </div>
+
+        <div class="sign-row">
+            <label>Chữ ký</label>
+            <input class="long-input" type="text" th:value="${signature}" readonly>
+        </div>
+
+        <div class="success" th:if="${message != null}">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div class="error" th:if="${error != null}">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="sign-buttons">
+            <button type="button">Tải văn bản</button>
+            <button type="button">Lưu văn bản</button>
+            <button type="submit">Ký</button>
+            <button type="button">Lưu chữ ký</button>
+            <button type="button">Chuyển</button>
+            <button type="button" onclick="window.location.href='/sign'">Clear</button>
+            <button type="button" onclick="window.close()">Thoát</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script th:if="${message != null}">
+    alert("Ký thành công!");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Phần mềm chữ ký điện tử RSA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="main-container">
+
+    <!-- TAB TẠO KHÓA -->
+    <section id="key-tab" class="tab-content active">
+        <h3>Tạo khóa</h3>
+
+        <div class="form-row">
+            <label>P</label>
+            <input type="text" id="p" name="p">
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>Q</label>
+            <input type="text" id="q" name="q">
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>Độ dài số nguyên tố</label>
+            <select id="primeBits">
+                <option value="256">256 bit - demo nhanh</option>
+                <option value="512" selected>512 bit - khuyến nghị</option>
+                <option value="1024">1024 bit - mạnh hơn</option>
+            </select>
+        </div>
+
+        <button type="button" onclick="generatePrimePair()">
+            Sinh P, Q tự động
+        </button>
+
+        <button type="button" onclick="createKey()">
+            Tạo khóa
+        </button>
+
+        <button type="button" onclick="clearKeyTab()">
+            Clear
+        </button>
+
+        <hr>
+
+        <h4>Khóa công khai</h4>
+
+        <div class="form-row">
+            <label>E</label>
+            <input type="text" id="publicE" readonly>
+        </div>
+
+        <div class="form-row">
+            <label>N</label>
+            <input type="text" id="publicN" readonly>
+        </div>
+
+        <h4>Khóa bí mật</h4>
+
+        <div class="form-row">
+            <label>D</label>
+            <input type="text" id="privateD" readonly>
+        </div>
+
+        <div class="form-row">
+            <label>N</label>
+            <input type="text" id="privateN" readonly>
+        </div>
+    </section>
+
+    <section id="sign-tab" class="tab-content">
+        <h3>Ký văn bản</h3>
+
+        <div class="form-row">
+            <label>Tải file</label>
+            <input type="file" id="signFile"
+                   accept=".txt,.doc,.docx,.xls,.xlsx,.pdf,.csv,.html,.xml,.json">
+            <button type="button" onclick="uploadSignFile()">
+                Tải file lên
+            </button>
+        </div>
+
+        <div class="form-row">
+            <label>Văn bản cần ký</label>
+            <textarea id="signText" rows="8"></textarea>
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>Hàm băm</label>
+            <input type="text" id="hashValue" readonly>
+        </div>
+
+        <div class="form-row">
+            <label>Chữ ký</label>
+            <textarea id="signature" rows="6" readonly></textarea>
+        </div>
+
+        <button type="button" onclick="signDocument()">Ký</button>
+        <button type="button" onclick="downloadSignature()">
+            Tải chữ ký xuống
+        </button>
+        <button type="button" onclick="clearSignTab()">Clear</button>
+    </section>
+
+    <section id="verify-tab" class="tab-content">
+        <h3>Xác nhận chữ ký</h3>
+
+        <div class="form-row">
+            <label>Tải văn bản gốc</label>
+            <input type="file" id="verifyFile"
+                   accept=".txt,.doc,.docx,.xls,.xlsx,.pdf,.csv,.html,.xml,.json">
+            <button type="button" onclick="uploadVerifyFile()">
+                Tải văn bản lên
+            </button>
+        </div>
+
+        <div class="form-row">
+            <label>Văn bản cần xác nhận</label>
+            <textarea id="verifyText" rows="8"></textarea>
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>Tải file chữ ký</label>
+            <input type="file" id="signatureFile" accept=".txt,.sig">
+            <button type="button" onclick="uploadSignatureFile()">
+                Tải chữ ký lên
+            </button>
+        </div>
+
+        <div class="form-row">
+            <label>Chữ ký cần xác nhận</label>
+            <textarea id="verifySignature" rows="6"></textarea>
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>E</label>
+            <input type="text" id="verifyE">
+            <span class="required">(*)</span>
+        </div>
+
+        <div class="form-row">
+            <label>N</label>
+            <input type="text" id="verifyN">
+            <span class="required">(*)</span>
+        </div>
+
+        <button type="button" onclick="verifyDocument()">
+            Xác nhận
+        </button>
+
+        <button type="button" onclick="clearVerifyTab()">
+            Clear
+        </button>
+    </section>
+
+    <!-- TAB HƯỚNG DẪN -->
+    <section id="guide-tab" class="tab-content">
+        <h3>Hướng dẫn</h3>
+
+        <p>
+            Bước 1: Nhập P và Q hoặc sinh tự động cặp số nguyên tố lớn.
+        </p>
+
+        <p>
+            Bước 2: Bấm tạo khóa để sinh khóa công khai và khóa bí mật.
+        </p>
+
+        <p>
+            Bước 3: Sang tab ký văn bản để tạo chữ ký.
+        </p>
+
+        <p>
+            Bước 4: Sang tab xác nhận chữ ký để kiểm tra chữ ký.
+        </p>
+    </section>
+
+</div>
+
+<script th:src="@{/js/rsa-tabs.js}"></script>
+
+</body>
+</html>

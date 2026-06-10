@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RSA - Xác nhận chữ ký</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="main-window">
+
+    <div th:replace="~{fragments/header :: mainHeader('verify')}"></div>
+
+    <form th:action="@{/verify-signature}" method="post">
+
+        <div class="verify-title">Xác nhận</div>
+
+        <div class="verify-row textarea-row">
+            <label>Văn bản cần xác nhận</label>
+            <textarea name="plainText" required th:text="${plainText}"></textarea>
+            <span class="required verify-required">(*)</span>
+        </div>
+
+        <div class="verify-row">
+            <label>Xác nhận chữ ký</label>
+            <textarea class="signature-area"
+                      name="signature"
+                      required
+                      th:text="${signature}"></textarea>
+            <span class="required verify-required">(*)</span>
+        </div>
+
+        <div class="verify-key-row">
+            <label>Nhập xác nhận</label>
+
+            <span class="key-symbol">E</span>
+            <input class="verify-key-input" type="number" name="e" th:value="${e}" required>
+            <span class="required verify-key-required">(*)</span>
+
+            <span class="key-symbol">N</span>
+            <input class="verify-key-input" type="number" name="n" th:value="${n}" required>
+            <span class="required verify-key-required">(*)</span>
+        </div>
+
+        <div class="verify-result-box" th:if="${hashValue != null}">
+            <p>
+                <b>SHA-256:</b>
+                <span th:text="${hashValue}"></span>
+            </p>
+
+            <p>
+                <b>Hash mod N:</b>
+                <span th:text="${hashNumber}"></span>
+            </p>
+
+            <p>
+                <b>Giá trị giải mã từ chữ ký:</b>
+                <span th:text="${verifiedHash}"></span>
+            </p>
+        </div>
+
+        <div class="success" th:if="${message != null}">
+            <span th:text="${message}"></span>
+        </div>
+
+        <div class="error verify-error" th:if="${error != null}">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div class="verify-buttons">
+            <button type="button">Tải văn bản</button>
+            <button type="button">Tải chữ ký</button>
+            <button type="submit">Xác nhận</button>
+            <button type="button" onclick="window.location.href='/verify'">Clear</button>
+            <button type="button" onclick="window.close()">Thoát</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script th:if="${message != null}">
+    alert("Chữ ký hợp lệ!");
+</script>
+
+<script th:if="${valid != null and valid == false}">
+    alert("Chữ ký không hợp lệ!");
+</script>
+
+</body>
+</html>
